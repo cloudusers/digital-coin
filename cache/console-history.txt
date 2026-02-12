@@ -1,0 +1,55 @@
+await contract.performWeeklyOperations();
+// 执行每周操作
+await ethers.provider.send("evm_mine");
+await ethers.provider.send("evm_increaseTime", [7 * 24 * 60 * 60]);
+// 快进1周
+await contract.transfer(recipient, ethers.utils.parseEther("5000000"));
+const recipient = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
+await contract.transfer(recipient, ethers.utils.parseEther("500000"));
+const recipient = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
+await contract.transfer(recipient, ethers.utils.parseEther("1000"));
+const recipient = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
+// 在Hardhat控制台中执行
+console.log(`部署者余额: ${ethers.utils.formatEther(balance)} DUSD`);
+const balance = await contract.balanceOf(deployer);
+const deployer = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";
+// 查看部署者余额
+console.log(`总供应量: ${ethers.utils.formatEther(totalSupply)} DUSD`);
+const totalSupply = await contract.totalSupply();
+// 查看总供应量
+const contract = await ethers.getContractAt("DigitalCoin", "0x5FbDB2315678afecb367f032d93F642f64180aa3");
+// 连接合约
+.exit
+quit
+console.log(`New Recipient Balance: ${ethers.utils.formatEther(newRecipientBalance)} DUSD`);
+console.log(`New Deployer Balance: ${ethers.utils.formatEther(newDeployerBalance)} DUSD`);
+const newRecipientBalance = await contract.balanceOf(recipient);
+const newDeployerBalance = await contract.balanceOf(deployer);
+// 7. 检查操作后余额变化
+console.log(`New Total Supply: ${ethers.utils.formatEther(newTotalSupply)} DUSD`);
+const newTotalSupply = await contract.totalSupply();
+// 6. 检查操作后总供应量
+console.log("✅ Weekly operations performed successfully!");
+await tx.wait();
+const tx = await contract.performWeeklyOperations();
+// 执行每周操作
+await ethers.provider.send("evm_mine");
+await ethers.provider.send("evm_increaseTime", [7 * 24 * 60 * 60]);
+// 快进时间1周
+// 5. 执行每周操作（burn + distribution）
+console.log(`Recipient Balance: ${ethers.utils.formatEther(recipientBalance)} DUSD`);
+const recipientBalance = await contract.balanceOf(recipient);
+await contract.transfer(recipient, ethers.utils.parseEther("1000"));
+const recipient = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
+// 4. 转账测试（给第二个测试账户转账）
+console.log(`Deployer Balance: ${ethers.utils.formatEther(deployerBalance)} DUSD`);
+const deployerBalance = await contract.balanceOf(deployer);
+const deployer = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";
+// 3. 查看部署者余额
+console.log(`Name: ${name}, Symbol: ${symbol}, Total Supply: ${ethers.utils.formatEther(totalSupply)} DUSD`);
+const totalSupply = await contract.totalSupply();
+const symbol = await contract.symbol();
+const name = await contract.name();
+// 2. 查看合约基本信息
+const contract = await ethers.getContractAt("DigitalCoin", "0x5FbDB2315678afecb367f032d93F642f64180aa3");
+// 1. 连接到已部署的合约
